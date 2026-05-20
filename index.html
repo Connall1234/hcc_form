@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HCC Surveillance Form</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: Inter, sans-serif;
+      background: #f3f4f6;
+    }
+
+    .section-active {
+      border-color: #2563eb !important;
+      background: #eff6ff;
+      transition: all 0.3s ease;
+    }
+
+    .hidden-section {
+      opacity: 0.4;
+    }
+
+    .powerchart {
+      display: none;
+    }
+
+    .indication-panel {
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+
+<body class="p-8">
+
+  <!-- FORM VIEW -->
+  <div id="formView" class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+
+    <h1 class="text-3xl font-bold mb-8 text-gray-800">
+      HCC Surveillance Form
+    </h1>
+
+    <!-- Surveillance Status -->
+    <div class="border rounded-xl p-6 mb-6">
+      <h2 class="text-xl font-semibold mb-4">
+        Surveillance Status
+      </h2>
+
+      <div class="space-y-3">
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="status" value="entry" class="status-radio">
+          New entrant into surveillance
+        </label>
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="status" value="entry" class="status-radio">
+          Continuation of ongoing surveillance
+        </label>
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="status" value="exit" class="status-radio">
+          Removal from surveillance
+        </label>
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="status" value="exit" class="status-radio">
+          Meets criteria but not for surveillance
+        </label>
+
+      </div>
+    </div>
+
+    <!-- Reason not for surveillance -->
+    <div id="reasonSection" class="border rounded-xl p-6 mb-6 hidden-section">
+      <h2 class="text-xl font-semibold mb-4">
+        Reason not for surveillance
+      </h2>
+
+      <div class="space-y-3 mb-4">
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="reason">
+          Clinician discretion (provide detail)
+        </label>
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="reason">
+          Patient choice
+        </label>
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="reason">
+          Decompensated liver function
+        </label>
+
+        <label class="flex items-center gap-3">
+          <input type="radio" name="reason">
+          Performance status
+        </label>
+
+      </div>
+
+      <textarea
+        class="w-full border rounded-lg p-3"
+        rows="4"
+        placeholder="Provide additional detail..."
+      ></textarea>
+    </div>
+
+    <!-- Aetiology -->
+    <div class="border rounded-xl p-6 mb-6">
+      <h2 class="text-xl font-semibold mb-4">
+        Aetiology of Liver Disease
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+        <label><input type="checkbox" name="aetiology" value="masld"> MASLD</label>
+
+        <label><input type="checkbox" name="aetiology" value="hepB"> Hepatitis B</label>
+
+        <label><input type="checkbox" name="aetiology" value="hepC"> Hepatitis C</label>
+
+        <label><input type="checkbox" name="aetiology" value="haem"> Haemochromatosis</label>
+
+        <label><input type="checkbox" name="aetiology" value="pbc"> Primary Biliary Cholangitis</label>
+
+        <label><input type="checkbox" name="aetiology" value="other"> Primary Sclerosing Cholangitis</label>
+
+        <label><input type="checkbox" name="aetiology" value="other"> Autoimmune hepatitis</label>
+
+        <label><input type="checkbox" name="aetiology" value="other"> Alcohol Related Liver Disease</label>
+
+        <label><input type="checkbox" name="aetiology" value="other"> Cryptogenic Cirrhosis</label>
+
+        <label><input type="checkbox" name="aetiology" value="other"> Alpha 1 Antitrypsin Deficiency</label>
+
+        <label><input type="checkbox" name="aetiology" value="other"> Wilson’s Disease</label>
+
+      </div>
+    </div>
+
+    <!-- Indications -->
+    <div class="border rounded-xl p-6 mb-6">
+      <h2 class="text-xl font-semibold mb-6">
+        Indication for Surveillance
+      </h2>
+
+      <!-- MASLD -->
+      <div id="masld" class="indication-panel border rounded-xl p-5 mb-4">
+        <h3 class="font-bold text-lg mb-3">MASLD</h3>
+
+        <div class="space-y-2">
+          <label><input type="checkbox"> Radiological evidence of cirrhosis</label><br>
+          <label><input type="checkbox"> LSM >16.1kPa and F4 >2.64</label><br>
+          <label><input type="checkbox"> LSM >16.1kPa and ELF >11.3</label><br>
+          <label><input type="checkbox"> Biopsy with at least F4 fibrosis or overt cirrhosis</label>
+        </div>
+      </div>
+
+      <!-- Hepatitis B -->
+      <div id="hepB" class="indication-panel border rounded-xl p-5 mb-4">
+        <h3 class="font-bold text-lg mb-3">Hepatitis B</h3>
+
+        <div class="space-y-2">
+          <label><input type="checkbox"> Radiological evidence of cirrhosis</label><br>
+          <label><input type="checkbox"> LSM >7.2kPa</label><br>
+          <label><input type="checkbox"> HDV co-infection</label><br>
+          <label><input type="checkbox"> First degree relative with HCC</label><br>
+          <label><input type="checkbox"> PAGE-B Score >11</label><br>
+          <label><input type="checkbox"> REACH-B Score >10</label><br>
+          <label><input type="checkbox"> F2 or above at Liver Biopsy</label>
+        </div>
+      </div>
+
+      <!-- Hepatitis C -->
+      <div id="hepC" class="indication-panel border rounded-xl p-5 mb-4">
+        <h3 class="font-bold text-lg mb-3">Hepatitis C</h3>
+
+        <div class="space-y-2">
+          <label><input type="checkbox"> Radiological evidence of cirrhosis and/or portal hypertension</label><br>
+          <label><input type="checkbox"> LSM >9.0kPa or F3 fibrosis histologically pre-treatment</label>
+        </div>
+      </div>
+
+      <!-- Haemochromatosis -->
+      <div id="haem" class="indication-panel border rounded-xl p-5 mb-4">
+        <h3 class="font-bold text-lg mb-3">Haemochromatosis</h3>
+
+        <div class="space-y-2">
+          <label><input type="checkbox"> LSM >12.0kPa</label><br>
+          <label><input type="checkbox"> Radiological evidence of cirrhosis</label>
+        </div>
+      </div>
+
+      <!-- PBC -->
+      <div id="pbc" class="indication-panel border rounded-xl p-5 mb-4">
+        <h3 class="font-bold text-lg mb-3">
+          Primary Biliary Cholangitis
+        </h3>
+
+        <div class="space-y-2">
+          <label><input type="checkbox"> Radiological evidence of cirrhosis</label><br>
+          <label><input type="checkbox"> Biopsy proven evidence of cirrhosis</label><br>
+          <label><input type="checkbox"> Male patient without cirrhosis without response to ursodeoxycholic acid</label>
+        </div>
+      </div>
+
+      <!-- Other -->
+      <div id="other" class="indication-panel border rounded-xl p-5">
+        <h3 class="font-bold text-lg mb-3">Other</h3>
+
+        <div class="space-y-2">
+          <label><input type="checkbox"> Radiological evidence of cirrhosis</label><br>
+          <label><input type="checkbox"> Biopsy proven evidence of cirrhosis</label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Date -->
+    <div class="border rounded-xl p-6 mb-6">
+      <h2 class="text-xl font-semibold mb-4">
+        Next surveillance (imaging & bloods) due by
+      </h2>
+
+      <input
+        type="date"
+        class="border rounded-lg p-3"
+      />
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex gap-4 justify-end">
+
+      <button class="bg-gray-200 px-5 py-3 rounded-xl">
+        Cancel
+      </button>
+
+      <button class="bg-gray-300 px-5 py-3 rounded-xl">
+        Save Draft
+      </button>
+
+      <button
+        id="submitBtn"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl"
+      >
+        Submit
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- POWERCHART VIEW -->
+  <div id="powerchartView" class="powerchart h-screen">
+
+    <div class="flex h-full">
+
+      <!-- Sidebar -->
+      <div class="w-64 bg-slate-800 text-white p-6">
+
+        <h2 class="text-2xl font-bold mb-8">
+          PowerChart
+        </h2>
+
+        <ul class="space-y-4 text-sm">
+          <li>Patient Summary</li>
+          <li>Results Review</li>
+          <li>Documentation</li>
+          <li>Medications</li>
+          <li>Appointments</li>
+        </ul>
+
+      </div>
+
+      <!-- Main -->
+      <div class="flex-1 bg-gray-100 p-10">
+
+        <h1 class="text-3xl font-bold mb-8">
+          Documentation Timeline
+        </h1>
+
+        <div class="bg-white rounded-2xl shadow-md p-6 border-l-8 border-blue-600">
+
+          <div class="flex justify-between mb-3">
+
+            <h2
+              id="entryTitle"
+              class="text-2xl font-bold"
+            >
+              HCC Surveillance Entry Form
+            </h2>
+
+            <span class="text-gray-500">
+              20 May 2026 14:32
+            </span>
+
+          </div>
+
+          <p class="text-gray-700 mb-2">
+            Clinician: Dr Placeholder
+          </p>
+
+          <p class="text-gray-600">
+            Surveillance documentation successfully submitted.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // SURVEILLANCE STATUS
+
+    const statusRadios = document.querySelectorAll('.status-radio');
+    const reasonSection = document.getElementById('reasonSection');
+
+    statusRadios.forEach(radio => {
+
+      radio.addEventListener('change', () => {
+
+        if (radio.value === 'exit' && radio.checked) {
+
+          reasonSection.classList.remove('hidden-section');
+          reasonSection.classList.add('section-active');
+
+        } else if (radio.value === 'entry' && radio.checked) {
+
+          reasonSection.classList.add('hidden-section');
+          reasonSection.classList.remove('section-active');
+
+        }
+
+      });
+
+    });
+
+    // MULTI-SELECT AETIOLOGY
+
+    const aetCheckboxes = document.querySelectorAll('input[name="aetiology"]');
+
+    aetCheckboxes.forEach(box => {
+
+      box.addEventListener('change', () => {
+
+        const panel = document.getElementById(box.value);
+
+        if (panel) {
+
+          if (box.checked) {
+
+            panel.classList.add('section-active');
+
+            panel.scrollIntoView({
+              behavior: 'smooth',
+              block: 'center'
+            });
+
+          } else {
+
+            panel.classList.remove('section-active');
+
+          }
+
+        }
+
+      });
+
+    });
+
+    // SUBMIT BUTTON
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+
+      const selectedStatus = document.querySelector('input[name="status"]:checked');
+
+      if (!selectedStatus) {
+
+        alert('Please select Surveillance Status');
+        return;
+
+      }
+
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('powerchartView').style.display = 'block';
+
+      const title = document.getElementById('entryTitle');
+
+      if (selectedStatus.value === 'exit') {
+
+        title.innerText = 'HCC Surveillance Exit Form';
+
+      } else {
+
+        title.innerText = 'HCC Surveillance Entry Form';
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
